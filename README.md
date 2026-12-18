@@ -9,7 +9,7 @@ Landing page for NEXUS, the low-latency, end-to-end encrypted remote desktop.
 
 | File | Purpose |
 | --- | --- |
-| `index.html` | Self-contained landing page. No build step, no dependencies, no JavaScript. |
+| `index.html` | Self-contained landing page. No build step and no framework; one inline script moves the dock highlight. |
 | `assets/logo.svg` | NEXUS app icon. Used for the nav mark, the footer mark and the favicon. |
 | `assets/screenshots/home.png` | Desktop app home screen (2160×1560). |
 | `assets/screenshots/viewer.png` | Desktop session viewer (2160×1560). |
@@ -42,6 +42,13 @@ private repository requires a plan that includes it; switch the repository to
 public if Pages is unavailable.
 
 ## Editing
+
+The hero is a full-viewport cinematic stage: an animated CSS aurora, a floating
+glass icon dock fixed at the top, a serif `Playfair Display` lockup and a true
+ellipse CTA. Fonts come from Google Fonts via `<link>` tags in the document head,
+so the page needs a network connection to render in Playfair; without it the
+headline falls back to Georgia. Animation is disabled under
+`prefers-reduced-motion`.
 
 The page uses the same palette as the app (`#0B1020` background, `#6366F1`
 accent) so the site and product match. Colors are CSS custom properties at the
