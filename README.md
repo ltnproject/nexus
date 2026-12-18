@@ -10,7 +10,16 @@ Landing page for NEXUS, the low-latency, end-to-end encrypted remote desktop.
 | File | Purpose |
 | --- | --- |
 | `index.html` | Self-contained landing page. No build step, no dependencies, no JavaScript. |
+| `assets/logo.svg` | NEXUS app icon. Used for the nav mark, the footer mark and the favicon. |
+| `assets/screenshots/home.png` | Desktop app home screen (2160×1560). |
+| `assets/screenshots/viewer.png` | Desktop session viewer (2160×1560). |
+| `assets/screenshots/home-phone.png` | Mobile home screen (780×1688). |
+| `assets/screenshots/viewer-phone.png` | Mobile session viewer (780×1688). |
 | `README.md` | This file. |
+
+The logo and screenshots are copies of `assets/icon.svg` and `docs/screenshots/*`
+in [nexus-remote-desktop](https://github.com/ltnproject/nexus-remote-desktop). If
+those change upstream, copy them here again so the site stays in sync.
 
 ## Run locally
 
@@ -37,6 +46,10 @@ public if Pages is unavailable.
 The page uses the same palette as the app (`#0B1020` background, `#6366F1`
 accent) so the site and product match. Colors are CSS custom properties at the
 top of `index.html`; change them there rather than in individual rules.
+
+The screenshot section (`.shots`) uses `<figure>` blocks with a caption each. Keep
+the exact `width` and `height` attributes on every `<img>`; they reserve layout
+space so the page does not jump while images load.
 
 Platform cards and both calls to action link to the GitHub Releases page, so
 download links keep working when a new version is published.

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0B1020" />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
     <title>NEXUS — Remote desktop that stays yours</title>
     <meta
       name="description"
@@ -66,7 +67,7 @@
         top: -260px;
         left: 50%;
         transform: translateX(-50%);
-        width: 760px;
+        width: min(760px, 100vw);
         height: 520px;
         background: radial-gradient(
           circle at center,
@@ -105,18 +106,14 @@
         width: 30px;
         height: 30px;
         border-radius: 9px;
-        display: grid;
-        place-items: center;
-        background: linear-gradient(145deg, var(--accent-soft), var(--accent));
-        color: #0b1020;
-        font-weight: 800;
-        font-size: 12px;
-        letter-spacing: 0;
+        display: block;
+        flex: 0 0 auto;
       }
 
       .nav-links {
         display: flex;
         align-items: center;
+        flex-wrap: wrap;
         gap: 8px;
         font-size: 14px;
       }
@@ -330,6 +327,61 @@
         font-size: 13px;
       }
 
+      /* Screenshots */
+      .shots {
+        display: grid;
+        gap: 16px;
+      }
+
+      .shot {
+        margin: 0;
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, var(--panel), var(--panel-2));
+        overflow: hidden;
+        box-shadow: 0 24px 60px -42px rgba(0, 0, 0, 0.95);
+      }
+
+      .shot img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .shot figcaption {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 6px 10px;
+        padding: 14px 18px;
+        border-top: 1px solid var(--line);
+        font-size: 13.5px;
+        color: var(--muted);
+      }
+
+      .shot figcaption b {
+        color: var(--ink);
+        font-weight: 620;
+      }
+
+      .shots-phones {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        max-width: 520px;
+        margin: 8px auto 0;
+      }
+
+      .shots-phones .shot figcaption {
+        display: block;
+        padding: 12px 14px;
+        font-size: 12.5px;
+      }
+
+      .shots-phones .shot figcaption b {
+        display: block;
+      }
+
       /* Source / download banner */
       .banner {
         margin: 56px 0 0;
@@ -379,6 +431,18 @@
         border-bottom: 1px solid transparent;
       }
 
+      .foot-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+      }
+
+      .foot-mark {
+        display: block;
+        border-radius: 6px;
+        flex: 0 0 auto;
+      }
+
       .footer-row a:hover {
         color: var(--ink);
         border-bottom-color: var(--line);
@@ -394,6 +458,13 @@
         .hero {
           padding-top: 40px;
         }
+        .nav-links {
+          gap: 2px;
+          font-size: 13px;
+        }
+        .nav-links a {
+          padding: 6px 8px;
+        }
         .banner {
           padding: 22px;
         }
@@ -407,12 +478,13 @@
       <div class="shell">
         <nav class="nav">
           <a class="brand" href="#top">
-            <span class="mark">NX</span>
+            <img class="mark" src="assets/logo.svg" alt="NEXUS logo" width="30" height="30" />
             NEXUS
           </a>
           <div class="nav-links">
             <a href="https://github.com/ltnproject/nexus-remote-desktop/releases">Download</a>
             <a href="https://github.com/ltnproject/nexus-remote-desktop">Source</a>
+            <a href="#screens">Screenshots</a>
             <a href="#platforms">Platforms</a>
           </div>
         </nav>
@@ -463,6 +535,68 @@
             <p>Kotlin and Jetpack Compose client for Android 8.0 and later.</p>
             <span class="fmt">APK · AAB</span>
           </a>
+        </section>
+
+        <p class="section-label" id="screens">See it in action</p>
+        <section class="shots">
+          <figure class="shot">
+            <img
+              src="assets/screenshots/home.png"
+              alt="NEXUS desktop app home screen with a Quick Connect field and paired Windows and macOS devices"
+              width="2160"
+              height="1560"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <b>Device dashboard</b>
+              <span>Quick Connect by device ID or LAN address, paired hosts and live online status.</span>
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src="assets/screenshots/viewer.png"
+              alt="NEXUS remote session viewer showing a 1080p stream with latency, keyboard, mouse and audio controls"
+              width="2160"
+              height="1560"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <b>Live session</b>
+              <span>1080p at 60 FPS with latency readout, input controls and an encrypted session badge.</span>
+            </figcaption>
+          </figure>
+          <div class="shots-phones">
+            <figure class="shot">
+              <img
+                src="assets/screenshots/home-phone.png"
+                alt="NEXUS mobile home screen listing online devices with one-tap connect buttons"
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <b>Mobile home</b>
+                <span>One-tap connect on iOS and Android.</span>
+              </figcaption>
+            </figure>
+            <figure class="shot">
+              <img
+                src="assets/screenshots/viewer-phone.png"
+                alt="NEXUS mobile session viewer with on-screen keyboard, mouse, audio and fullscreen controls"
+                width="780"
+                height="1688"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <b>Mobile session</b>
+                <span>Touch, keyboard and file controls on the go.</span>
+              </figcaption>
+            </figure>
+          </div>
         </section>
 
         <section class="features">
@@ -518,7 +652,10 @@
 
     <footer>
       <div class="shell footer-row">
-        <span>NEXUS — low-latency, end-to-end encrypted remote desktop.</span>
+        <span class="foot-brand"
+          ><img class="foot-mark" src="assets/logo.svg" alt="" width="20" height="20" />
+          NEXUS — low-latency, end-to-end encrypted remote desktop.</span
+        >
         <div class="footer-links">
           <a href="https://github.com/ltnproject/nexus-remote-desktop">Repository</a>
           <a href="https://github.com/ltnproject/nexus-remote-desktop/releases">Downloads</a>
