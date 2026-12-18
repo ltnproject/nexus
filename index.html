@@ -648,6 +648,47 @@
         margin-top: 36px;
       }
 
+      /* Source embed */
+      .embed-frame {
+        position: relative;
+        margin-top: 48px;
+        padding: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius);
+        background: var(--panel-2);
+      }
+
+      .embed-frame iframe {
+        display: block;
+        width: 100%;
+        background: var(--base);
+      }
+
+      .embed-caption {
+        margin: 14px 0 0;
+        text-align: center;
+        font-family: var(--mono);
+        font-size: 10.5px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      .embed-caption a {
+        color: rgba(255, 255, 255, 0.7);
+        transition: color 0.2s ease;
+      }
+
+      .embed-caption a:hover {
+        color: #fff;
+      }
+
+      @media (max-width: 720px) {
+        .embed-frame iframe {
+          height: 380px !important;
+        }
+      }
+
       /* Site footer */
       .site-foot {
         position: relative;
@@ -1023,6 +1064,30 @@
             </p>
           </div>
         </div>
+      </section>
+
+      <section class="section" id="source">
+        <p class="eyebrow">Source</p>
+        <h2 class="display">Read<br /><b>the code</b></h2>
+        <p class="lede">
+          The NEXUS client and host are developed in the open. Browse the repository right here, or
+          open it on GitHub to follow every commit.
+        </p>
+        <div class="embed-frame">
+          <iframe
+            src="https://stackblitz.com/github/ltnproject/nexus-remote-desktop?embed=1&amp;view=editor&amp;file=README.md"
+            title="The ltnproject/nexus-remote-desktop repository, embedded from GitHub with StackBlitz"
+            style="width: 100%; height: 500px; border: 0; border-radius: 4px; overflow: hidden"
+            allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking"
+            sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
+            loading="lazy"
+          >
+          </iframe>
+        </div>
+        <p class="embed-caption">
+          <a href="https://github.com/ltnproject/nexus-remote-desktop">ltnproject/nexus-remote-desktop</a>
+          — open the full repository on GitHub
+        </p>
       </section>
 
       <section class="section invite">

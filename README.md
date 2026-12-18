@@ -58,5 +58,13 @@ The screenshot section (`.shots`) uses `<figure>` blocks with a caption each. Ke
 the exact `width` and `height` attributes on every `<img>`; they reserve layout
 space so the page does not jump while images load.
 
+The source section (`#source`) embeds the app repository with a StackBlitz
+iframe pointing at `https://stackblitz.com/github/ltnproject/nexus-remote-desktop`.
+It uses `?embed=1&view=editor&file=README.md`, so the frame opens the README in
+the editor only; the preview is left out because StackBlitz needs cross-origin
+isolation headers that GitHub Pages does not send. The frame sits in
+`.embed-frame`, which draws the border and panel, and drops to 380px tall under
+720px wide.
+
 Platform cards and both calls to action link to the GitHub Releases page, so
 download links keep working when a new version is published.
